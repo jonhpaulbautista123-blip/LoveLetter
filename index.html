@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy First Monthsary ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<div id="heart-container"></div>
+<body>
+    <div id="loader">
+
+        <div class="loader-heart">❤️</div>
+        <h2>Loading Our Love Story...</h2>
+
+    </div>
+
+    <div class="hearts">
+    <span>❤</span>
+    <span>❤</span>
+    <span>❤</span>
+    <span>❤</span>
+    <span>❤</span>
+    <span>❤</span>
+    <span>❤</span>
+    <span>❤</span>
+    <span>❤</span>
+    <span>❤</span>
+</div>
+
+<div class="hero">
+
+    <h1>Happy First Monthsary ❤️</h1>
+
+    <h2>To My Love 💕</h2>
+
+    <p id="typing"></p>
+
+    <button id="startBtn" onclick="showLetter()">
+        Open My Heart 💌
+    </button>
+
+    <div class="counter">
+        ❤️ Together Since ❤️
+        <h2 id="loveCounter"></h2>
+    </div>
+
+</div>
+
+<section id="gallery">
+
+<h1 class="gallery-title">
+    Our Beautiful Memories Together HIHI ❤️
+</h1>
+
+<div class="gallery">
+
+<img src="images/1.jpeg" alt="">
+<img src="images/2.jpeg" alt="">
+<img src="images/3.jpeg" alt="">
+<img src="images/4.jpeg" alt="">    
+<img src="images/5.jpeg" alt="">
+<img src="images/6.jpeg" alt="">
+<img src="images/7.jpeg" alt="">
+<img src="images/8.jpeg" alt="">
+<img src="images/9.jpeg" alt="">
+
+</div>
+
+<p class="gallery-note">
+    Every picture here reminds me
+    how lucky I am to have you. ❤️
+</p>
+
+</section>
+<section id="reasons">
+
+    <h1 class="gallery-title">
+        ❤️ Reasons Why I Love You ❤️
+    </h1>
+
+    <div class="reason-box">
+
+        <button id="reasonBtn">❤️ Click Me ❤️</button>
+
+        <p id="reasonText">
+            Click the heart to discover a reason...
+        </p>
+
+    </div>
+
+</section>
+<section id="ending">
+
+    <h1>❤️ Happy First Monthsary Love ❤️</h1>
+
+    <p class="ending-text">
+        Thank you for choosing me every single day.
+        <br><br>
+
+        This first month with you has been one of the happiest moments of my life.
+
+        <br><br>
+
+        I know we still have many challenges ahead,
+        but I promise to stay by your side,
+        support you,
+        and love you with all my heart.
+
+        <br><br>
+
+        I hope this is only the beginning
+        of our forever.
+
+        <br><br>
+
+        I Love You So Much ❤️
+
+        <br><br>
+
+        — JP ❤️
+    </p>
+
+</section>
+<section id="final-surprise">
+
+    <h1>💖 One More Question... 💖</h1>
+
+    <p>
+        Will you continue making more memories with me?
+    </p>
+
+    <button id="yesBtn" onclick="showFinalLove()">
+        ❤️ YES ❤️
+    </button>
+
+    <h2 id="finalMessage"></h2>
+
+</section>
+
+<canvas id="confetti"></canvas>
+<section id="openwhen">
+
+            <h1 class="gallery-title">
+            💌 Open When...
+            </h1>
+
+    <div class="cards">
+
+        <div class="open-card" onclick="openWhen('miss')">
+            💖
+            <h3>You Miss Me</h3>
+        </div>
+
+        <div class="open-card" onclick="openWhen('sad')">
+            🌸
+            <h3>You're Sad</h3>
+        </div>
+
+        <div class="open-card" onclick="openWhen('motivation')">
+            ✨
+            <h3>You Need Motivation</h3>
+        </div>
+
+        <div class="open-card" onclick="openWhen('smile')">
+            🥰
+            <h3>You Want To Smile</h3>
+        </div>
+
+</div>
+
+<div id="cardMessage" class="message-box"></div>
+
+</section>
+
+
+
+<audio id="bgmusic" loop>
+    <source src="music/love.mp3" type="audio/mpeg">
+</audio>
+
+<div id="imagePopup" class="image-popup">
+    <span id="closeImage">&times;</span>
+    <img id="popupImage">
+</div>
+<script>
+function openLetter(){
+    document.getElementById("envelope").style.display="block";
+}
+
+const text = "One month down,\nForever to go Love. ❤️";
+let i = 0;
+
+function typeWriter(){
+    if(i < text.length){
+
+        if(text.charAt(i) == "\n"){
+            document.getElementById("typing").innerHTML += "<br>";
+        }else{
+            document.getElementById("typing").innerHTML += text.charAt(i);
+        }
+
+        i++;
+        setTimeout(typeWriter,60);
+    }
+}
+
+window.onload=function(){
+
+    typeWriter();
+
+    setTimeout(()=>{
+
+        document.getElementById("loader").style.opacity="0";
+
+        setTimeout(()=>{
+
+            document.getElementById("loader").style.display="none";
+
+        },1000);
+
+    },2500);
+
+}
+function showLetter(){
+
+    heartExplosion();
+
+    document.body.insertAdjacentHTML("beforeend",`
+
+<div id="popup" class="popup" style="display:flex;">
+    <div class="letter-card">
+
+        <h2>💌 Happy First Monthsary, My Love ❤️</h2>
+
+        <p>
+Happy First Monthsary, my love. ❤️
+One month ago, we officially became "us," and since then you've given me so many reasons to smile. Time went by so fast, but every day with you has become one of my favorite memories.
+</p>
+
+<p>
+Thank you for choosing me every single day. Thank you for your patience, your love, and for taking care of me even when life gets busy. I'll never forget how worried you were and how you stayed by my side when I got into an accident. Thank you for always reminding me to eat, rest, drink water, and always saying "amping." Those little things mean more to me than you know.
+</p>
+
+<p>
+I know school has been exhausting lately, and I'm really proud of you for working so hard. I hope you don't pressure yourself too much. Please remember to take breaks, eat on time, and get enough rest. Even if I can't help you finish your schoolwork, I'll always be here to cheer you on, listen to you, and remind you that you're stronger than you think.
+</p>
+
+<p>
+I also want to say sorry for the times I've fallen short as your boyfriend. I know I'm not perfect, and there are moments when I make mistakes. But thank you for staying, understanding me, and giving me chances to grow. I promise I'll continue becoming a better boyfriend because you deserve nothing less.
+</p>
+
+<p>
+This website may look simple, but every picture, every animation, every message, and every line of code here was made with you in mind. It may not be the most expensive gift, but it's something I created with love and effort because you deserve something that comes from my heart.
+</p>
+
+<p>
+Thank you for everything, love. Thank you for loving me, believing in me, and making my life brighter. I hope this is only the first of many monthsaries we'll celebrate together. One month down, forever to go. ❤️
+</p>
+
+<p style="font-style:italic;">
+P.S. Whenever school feels too heavy or life becomes stressful, I hope you remember that you don't have to face everything alone. I'm always here for you, cheering you on, believing in you, and loving you every single day. ❤️
+</p>
+
+        <h3>Forever Yours,<br>JP ❤️</h3>
+
+        <button onclick="closeLetter()">Close ❤️</button>
+
+    </div>
+</div>
+
+`);
+
+}
+function heartExplosion(){
+
+    const container=document.getElementById("heart-container");
+
+    for(let i=0;i<35;i++){
+
+        const heart=document.createElement("div");
+
+        heart.className="burst-heart";
+
+        heart.innerHTML="❤️";
+
+        heart.style.left=(window.innerWidth/2)+"px";
+
+        heart.style.top=(window.innerHeight/2)+"px";
+
+        heart.style.setProperty("--x",(Math.random()*600-300)+"px");
+
+        heart.style.fontSize=(20+Math.random()*25)+"px";
+
+        container.appendChild(heart);
+
+        setTimeout(()=>{
+
+            heart.remove();
+
+        },2000);
+
+    }
+
+}
+function closeLetter(){
+
+    document.getElementById("popup").remove();
+
+}
+const imagePopup = document.getElementById("imagePopup");
+const popupImage = document.getElementById("popupImage");
+const closeImage = document.getElementById("closeImage");
+
+document.querySelectorAll(".gallery img").forEach(img=>{
+
+    img.onclick=function(){
+
+        imagePopup.style.display="flex";
+        popupImage.src=this.src;
+
+    }
+
+});
+
+closeImage.onclick=function(){
+
+    imagePopup.style.display="none";
+
+}
+
+imagePopup.onclick=function(e){
+
+    if(e.target==imagePopup){
+        imagePopup.style.display="none";
+    }
+
+}
+const music = document.getElementById("bgmusic");
+
+document.getElementById("startBtn").addEventListener("click", function(){
+
+    music.play();
+
+});
+
+// CHANGE THIS DATE TO YOUR ANNIVERSARY
+const loveDate = new Date("2026-07-03 22:15:00");
+
+function updateCounter(){
+
+    const now = new Date();
+
+    const diff = now - loveDate;
+
+    const days = Math.floor(diff / (1000*60*60*24));
+
+    const hours = Math.floor((diff % (1000*60*60*24))/(1000*60*60));
+
+    const minutes = Math.floor((diff % (1000*60*60))/(1000*60));
+
+    document.getElementById("loveCounter").innerHTML =
+    `${days} Days ❤️ ${hours} Hours ❤️ ${minutes} Minutes`;
+
+}
+
+updateCounter();
+
+setInterval(updateCounter,60000);
+
+const reasons = [
+
+"❤️ Because your smile brightens my darkest days.",
+
+"❤️ Because you're my favorite person.",
+
+"❤️ Because every moment with you feels special.",
+
+"❤️ Because you always make me smile.",
+
+"❤️ Because talking to you is my favorite part of the day.",
+
+"❤️ Because you make me feel loved.",
+
+"❤️ Because you're beautiful inside and out.",
+
+"❤️ Because you're my peace.",
+
+"❤️ Because you're my safe place.",
+
+"❤️ Because I love your laugh.",
+
+"❤️ Because life is better with you.",
+
+"❤️ Because you're my best blessing.",
+
+"❤️ Because you're worth every second.",
+
+"❤️ Because I can be myself with you.",
+
+"❤️ Because you believe in me.",
+
+"❤️ Because you're my forever."
+
+];
+
+document.getElementById("reasonBtn").addEventListener("click",function(){
+
+const random=Math.floor(Math.random()*reasons.length);
+
+document.getElementById("reasonText").innerHTML=reasons[random];
+
+});
+
+const messages=[
+
+"❤️ Even if we're apart, I'm always thinking about you mylove.",
+
+"🌸 Bad days don't last. I'm always here for you love.",
+
+"✨ I believe in you love. I know you can achieve your dreams.",
+
+"🥰 I hope this message makes you smile because your smile is my favorite."
+
+];
+
+function openCard(index){
+
+document.getElementById("cardMessage").innerHTML=messages[index];
+
+}
+function showFinalLove(){
+
+    // Confetti
+    confettiExplosion();
+
+    // Hinay ang music
+    const music = document.getElementById("bgmusic");
+
+    if(music){
+
+        music.volume = 0.2;
+
+    }
+
+    // Final message
+    document.getElementById("finalMessage").innerHTML = `
+    ❤️ Thank you for saying YES, my love. ❤️<br><br>
+
+    I know this website isn't perfect,
+    but every line of code,
+    every animation,
+    every picture,
+    and every word here
+    was made because I love you.<br><br>
+
+    Thank you for staying with me,
+    for taking care of me,
+    for loving me,
+    and for never giving up on us.<br><br>
+
+    Happy First Monthsary,
+    and I hope this is only the first
+    of countless monthsaries we'll celebrate together.<br><br>
+
+    I Love You Today.<br>
+    I Love You Tomorrow.<br>
+    I Love You Forever. ❤️<br><br>
+
+    — JP ❤️
+    `;
+
+    // Smooth scroll ngadto sa final message
+    document.getElementById("final-surprise")
+        .scrollIntoView({
+            behavior:"smooth"
+        });
+
+}
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function confettiExplosion(){
+
+for(let i=0;i<200;i++){
+
+ctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+
+ctx.beginPath();
+
+ctx.arc(
+
+Math.random()*canvas.width,
+
+Math.random()*canvas.height,
+
+Math.random()*6+3,
+
+0,
+
+Math.PI*2
+
+);
+
+ctx.fill();
+
+}
+
+setTimeout(()=>{
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+},2500);
+
+}
+
+function fadeOutMusic(){
+
+    let volume = music.volume;
+
+    const fade = setInterval(function(){
+
+        if(volume > 0.05){
+
+            volume -= 0.05;
+            music.volume = volume;
+
+        }else{
+
+            music.volume = 0;
+            music.pause();
+
+            clearInterval(fade);
+
+        }
+
+    },200);
+
+}
+function openWhen(type){
+
+    let message = "";
+
+    if(type=="miss"){
+
+        message = "💖 If you miss me, remember that I'm always just one message or one call away. Even when we're apart, my heart is always with you. I love you endlessly. ❤️";
+
+    }
+
+    if(type=="sad"){
+
+        message = "🌸 I know life gets hard sometimes. Please don't forget how amazing, strong, and beautiful you are. Rest if you need to, and remember I'm always here for you. 🤍";
+
+    }
+
+    if(type=="motivation"){
+
+        message = "✨ I'm so proud of everything you're doing. I know school is tiring, but I believe in you. Keep going, love. Your hard work will all be worth it someday. ❤️";
+
+    }
+
+    if(type=="smile"){
+
+        message = "🥰 Smile, my love. Your smile is my favorite thing in this world. Seeing you happy makes my heart the happiest too. ❤️";
+
+    }
+
+    const box = document.getElementById("cardMessage");
+
+    box.innerHTML = message;
+
+    box.classList.remove("show");
+
+    setTimeout(()=>{
+
+        box.classList.add("show");
+
+    },100);
+
+}
+</script>
+
+
+
+</body>
+</html>
